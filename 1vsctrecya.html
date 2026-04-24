@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наша история | 30.04.2024</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+<body>
+
+    <header>
+    <!-- Фоновая карусель -->
+    <div class="swiper headerSwiper">
+        <div class="swiper-wrapper">
+            <!-- Добавь сюда свои фото -->
+            <div class="swiper-slide" style="background-image: url('img/1.jpg');"></div>
+            <div class="swiper-slide" style="background-image: url('img/4.jpg');"></div>
+            <div class="swiper-slide" style="background-image: url('img/5.jpg');"></div>
+        </div>
+    </div>
+
+    <div class="header-overlay">
+        <a href="index.html" class="main-link">
+            <h1>Мы вместе...</h1>
+        </a>
+        <div class="counter-container">
+            <div id="timer">Загрузка...</div>
+        </div>
+</div>
+</header>
+
+        <section id="history">
+            <div class="story-card">
+                <h2>Первая встреча после прощания</h2>
+                 <p>Этим фрагментом я хочу напомнить тебе о нашей первой встрече после долгой разлуки, которая длилась почти три месяца</p>
+            <p>Я помню каждую секунду того дня: мой приезд, ожидание тебя с тренировки, момент с подарком... Твои сияющие глаза, твой смех и то невероятное чувство, когда после долгой разлуки наконец обнимаешь любимого человека</p>
+            </div>
+        </section>
+
+    <section id="gallery">
+        <h2>Жми на другие картинки)</h2>
+        <div class="gallery">
+            <img src="img/1vsctrecya.png" alt="Фото">
+            <a href="msk.html"><img src="img/msk.jpg" alt="Фото"></a>
+            <a href="palata.html"><img src="img/palata.jpg" alt="Фото"></a>
+        </div>
+    </section>
+
+    <!-- <section id="letter">
+        <div class="love-letter">
+            <div class="letter-content">
+                <h2>Послание тебе</h2>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Laboriosam ducimus itaque quae. Earum, repellendus. Reprehenderit quasi in, nulla, sapiente saepe dolore est, fugit cumque numquam asperiores soluta mollitia rerum obcaecati.</p>
+            </div>
+        </div>
+    </section> -->
+
+    <footer>
+        <p>Сделано с любовью<)</p>
+        <p>Все фразы и тексты были написаны в ручную без помощи нейросети</p>
+        <p>Все фото были сделаны в любещей обстановке и любищими людьми</p>
+    </footer>
+
+    <script>
+        // УСТАНОВКА ДАТЫ: 30 апреля 2024 года
+        // Год, Месяц (3 - это Апрель, т.к. счет с нуля), День, Час, Минута
+        const startDate = new Date(2024, 3, 30, 0, 0); 
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('timer').innerHTML = 
+                `${days}д : ${hours}ч : ${minutes}м : ${seconds}с`;
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // Анимация появления при скролле
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.event').forEach(el => observer.observe(el));
+        
+        var headerSwiper = new Swiper(".headerSwiper", {
+        effect: "fade",       // Плавная смена фото (растворение)
+        autoplay: {
+            delay: 3000,      // Менять каждые 3 секунды
+            disableOnInteraction: false,
+        },
+        loop: true,           // Зациклить
+        speed: 1000,          // Скорость анимации перехода
+    });
+    </script>
+</body>
+</html>

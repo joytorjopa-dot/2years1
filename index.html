@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наша история | 30.04.2024</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #ff758c; /* Нежный розовый */
+            --secondary-color: #ffadad;
+            --bg-color: #fff9fa;
+            --text-color: #2d3436;
+            --vh: 1vh; 
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+        }
+
+        /* Главный экран */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('img/main.png') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 10vw, 5rem);
+            margin-bottom: 20px;
+        }
+
+        .counter-container {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px 40px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            font-size: 1.2rem;
+        }
+
+        /* Секции */
+        section {
+            padding: 100px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+        }
+
+        /* Таймлайн событий */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background: var(--secondary-color);
+            top: 0; bottom: 0; left: 50%;
+            margin-left: -1.5px;
+        }
+
+        .event {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s all ease;
+        }
+
+        .event.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .event::after {
+            content: '🌸';
+            position: absolute;
+            right: -17px;
+            top: 15px;
+            z-index: 1;
+            font-size: 20px;
+        }
+
+        .left { left: 0; text-align: right; }
+        .right { left: 50%; }
+        .right::after { left: -17px; }
+
+        .content {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(255, 117, 140, 0.1);
+        }
+
+        .date {
+            font-weight: 600;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Галерея */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* Письмо */
+        .love-letter {
+            background: #fff;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            line-height: 2;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-letter::before {
+            content: '♥';
+            position: absolute;
+            font-size: 15rem;
+            color: var(--bg-color);
+            top: -50px;
+            right: -50px;
+            z-index: 0;
+        }
+
+        .letter-content { position: relative; z-index: 1; }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            background: #fdf0f2;
+            color: #b38b91;
+        }
+        header {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+        .header-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 999; /* Выставляем самый высокий приоритет */
+            text-align: center;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            
+            /* Это отключает поимку кликов самим контейнером, 
+            но ниже мы включим её для ссылки */
+            pointer-events: none; 
+        }
+
+        /* Настройки слайдера в шапке */
+        .headerSwiper {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .headerSwiper .swiper-slide {
+            background-size: cover;
+            background-position: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Затемнение, чтобы текст лучше читался */
+        .headerSwiper .swiper-slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3); /* Затемнение на 30% */
+        }
+
+        /* Стили для текста поверх слайдера */
+        .header-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10; /* Текст выше картинок */
+            text-align: center;
+            color: white;
+            width: 100%;
+            pointer-events: none; /* Чтобы можно было листать слайдер, кликая по тексту */
+        }
+
+        /* Настройка счетчика для мобилок */
+        .counter-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            display: inline-block;
+            margin-top: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden; /* Запрещаем горизонтальный скролл */
+            -webkit-text-size-adjust: 100%; /* Запрет авто-увеличения текста на iPhone */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Настройка высоты хедера для мобильных браузеров */
+        header {
+            height: 100vh;
+            height: 100dvh; /* Современная единица измерения для iOS/Android */
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+        .story-card {
+            width: 92%; /* Занимает почти всю ширину на мобильном */
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 25px 20px; /* Уменьшаем внутренние отступы для узких экранов */
+            box-sizing: border-box; /* Чтобы padding не раздувал блок */
+            word-wrap: break-word; /* Чтобы длинные слова не вылезали за рамку */
+        }
+
+        /* Уменьшаем заголовки для телефонов */
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem !important; }
+            h2 { font-size: 1.8rem !important; }
+            .counter-container {
+                font-size: 0.85rem;
+                padding: 10px 15px;
+                width: 90%;
+            }
+            .story-card {
+                padding: 20px 15px;
+            }
+        }
+        @media (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .event { width: 100%; padding-left: 70px; text-align: left; }
+            .left, .right { left: 0; }
+            .event::after { left: 21px; }
+            .love-letter { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+    <!-- Фоновая карусель -->
+    <div class="swiper headerSwiper">
+        <div class="swiper-wrapper">
+            <!-- Добавь сюда свои фото -->
+            <div class="swiper-slide" style="background-image: url('img/1.jpg');"></div>
+            <div class="swiper-slide" style="background-image: url('img/4.jpg');"></div>
+            <div class="swiper-slide" style="background-image: url('img/5.jpg');"></div>
+        </div>
+    </div>
+
+    <!-- Контент поверх фото -->
+    <div class="header-overlay">
+        <h1>Мы вместе...</h1>
+        <div class="counter-container">
+            <div id="timer">Загрузка...</div>
+        </div>
+    </div>
+    </header>
+
+    <section id="our-story">
+        <h2>Наша История</h2>
+        <div class="timeline">
+            <div class="event left">
+                <div class="content">
+                    <span class="date">Начало</span>
+                    <h3>30 апреля 2024 года</h3>
+                    <p>Именно этот день ознаменовал начало не просто наших отношений, он решил нечто большее — судьбы двух таких непохожих людей, которые нашли друг друга</p>
+                </div>
+            </div>
+            
+            <div class="event right">
+                <div class="content">
+                    <span class="date">Продолжение</span>
+                    <h3>Расстояние</h3>
+                    <p>И вот, обретя счастье, мы столкнулись с трудным испытанием — расстоянием. Но мы справлялись, справляемся и будем справляться с ним и дальше благодаря нашей любви. Спасибо тебе за то, что ждешь и любишь меня</p>
+                </div>
+            </div>
+
+            <!-- Сюда добавляй новые события -->
+            <div class="event left">
+                <div class="content">
+                    <span class="date">Конец</span>
+                    <h3>Итог</h3>
+                    <p>«Не существует шести или семи чудес в мире. Есть только одно: это любовь.» </p>
+                    <p>@Жак Превер</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Самые самые воспоминания
+            Картинки нажимаются)
+        </h2>
+        <div class="gallery">
+            <a href="1vsctrecya.html"><img src="img/1vsctrecya.jpg" alt="Фото"></a>
+            <a href="msk.html"><img src="img/msk.jpg" alt="Фото"></a>
+            <a href="palata.html"><img src="img/palata.jpg" alt="Фото"></a>
+        </div>
+    </section>
+
+    <section id="letter">
+        <div class="love-letter">
+            <div class="letter-content">
+                <h2>Послание тебе</h2>
+                <p>В своём послании я хочу сказать, что безмерно, безгранично люблю тебя. Люблю всё, что внутри тебя, и то, что тебя окружает; люблю всё, что с тобой связано</p>
+                <p>В этот чудесный день я хочу снова напомнить тебе: ты — самое лучшее, что когда-либо случалось в моей жизни. Поздравляю тебя с нашей второй годовщиной, любимая!</p>
+                <a href=""><p>ткни на меня</p></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Сделано с любовью<)</p>
+        <p>Все фразы и тексты были написаны в ручную без помощи нейросети</p>
+        <p>Все фото были сделаны в любещей обстановке и любищими людьми</p>
+    </footer>
+
+    <script>
+        // УСТАНОВКА ДАТЫ: 30 апреля 2024 года
+        // Год, Месяц (3 - это Апрель, т.к. счет с нуля), День, Час, Минута
+        const startDate = new Date(2024, 3, 30, 0, 0); 
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('timer').innerHTML = 
+                `${days}д : ${hours}ч : ${minutes}м : ${seconds}с`;
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // Анимация появления при скролле
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.event').forEach(el => observer.observe(el));
+        
+        var headerSwiper = new Swiper(".headerSwiper", {
+        effect: "fade",       // Плавная смена фото (растворение)
+        autoplay: {
+            delay: 3000,      // Менять каждые 3 секунды
+            disableOnInteraction: false,
+        },
+        loop: true,           // Зациклить
+        speed: 1000,          // Скорость анимации перехода
+    });
+    function setMobileHeight() {
+    let vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', `${vh}px`);
+    }
+
+        window.addEventListener('resize', setMobileHeight);
+        window.addEventListener('orientationchange', setMobileHeight);
+        setMobileHeight();
+    </script>
+</body>
+</html>
